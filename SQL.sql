@@ -11,7 +11,7 @@ AccountCreationDate date
 );
 
 CREATE TABLE Accounts (
-    AccountID INT,
+    AccountID INT primary key,
     AccountType VARCHAR(20),
     Balance DECIMAL(10,2)
 );
@@ -73,7 +73,52 @@ MODIFY FirstName VARCHAR(50) NOT NULL;
 ALTER TABLE customers
 ADD CONSTRAINT uq_Email UNIQUE (Email);
 
-select * from customers;
+alter table customers
+add CustomerID int primary key;
+
+alter table Accounts 
+add constraint foreign key (CustomerID) references customers(CustomerID);
+
+alter table Accounts
+add CustomerID int;
+
+select * from Accounts;
+
+alter table Accounts 
+add BranchID INT;
+
+
+alter table Accounts 
+add constraint prm_key primary key (AccountID); 
+
+describe Accounts; 
+
+drop table Accounts; 
+
+select * from Accounts; 
+
+alter table Branches
+add constraint prm_key primary key(BranchID);
+
+
+alter table Accounts 
+add constraint foreign key (BranchID) references Branches(BranchID);
+
+alter table Transactions
+add AccountID int primary key;
+
+
+alter table Transactions
+add constraint foreign key(AccountID) references Accounts(AccountID);
+
+alter table Loans
+add constraint prm_key primary key (CustomerID);
+
+Alter table Loans
+add constraint foreign key(CustomerID) references customers(CustomerID);
+
+
+
 
 
 

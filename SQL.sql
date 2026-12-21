@@ -228,6 +228,172 @@ select * from Transactions;
 
 select * from Accounts;
 
+select * from customers;
+
+select FirstName , lastName , Email , PhoneNo
+from customers;
+
+select AccountID , AccountType , balance
+from Accounts;
+
+select * from Accounts
+where AccountType="Savings";
+
+select * from Accounts
+where balance > 25000;
+
+UPDATE Accounts
+SET CustomerID = 102
+WHERE AccountID = 203;
+
+UPDATE Accounts
+SET CustomerID = 103
+WHERE AccountID = 204;
+
+select * from Transactions
+where Amount between 5000 and 20000;
+
+UPDATE Transactions
+SET TransactionID = 301
+WHERE AccountID =201;
+
+UPDATE Transactions
+SET TransactionID = 302
+WHERE AccountID =203;
+
+select * from Transactions;
+
+select * from customers 
+where CustomerID in (101,102,103);
+
+select * from customers
+where FirstName like "R%";
+
+select * from Accounts
+where AccountType="current";
+
+select * from Accounts
+where balance < 15000;
+
+select * from Transactions
+where Amount between 1000 and 10000;
+
+select * from customers
+where CustomerId in (104,105);
+
+INSERT INTO Customers
+(CustomerID, FirstName, LastName, Email, PhoneNo, DateOfBirth)
+VALUES
+(105, 'Rahul', 'Sharma', 'rahul@gmail.com', '9876543214', '1998-11-15');
+
+select * from customers
+where LastName like "S%";
+
+select * from customers
+order by FirstName Asc;
+
+select * from Accounts
+order by Balance desc;
+
+select distinct AccountType
+from Accounts;
+
+select * from Accounts
+order by Balance Desc
+limit 3;
+
+select * from Transactions
+limit 5 offset 2;
+
+select * from customers
+order by lastName;
+
+select * from Transactions
+order by Amount desc;
+
+select distinct TransactionType
+from Transactions;
+
+select * from Transactions
+limit 7 offset 3;
+
+select * from customers
+where PhoneNo is Null;
+
+select * from customers
+where Email is Not Null;
+
+select * from customers
+where Email is Null;
+
+select * from Accounts
+where Balance is not Null;
+
+select * from Accounts;
+
+
+select AccountID, Balance,
+	case
+		when Balance >= 50000 then "Premium Account"
+        when Balance >= 30000 then "Standard Account"
+        else "Basic Account"
+	end as Account_Category
+from Accounts;
+
+
+select * from Transactions;
+
+select TransactionID, Amount,
+	case
+		when Amount >=10000 then "High Amount"
+		when Amount >= 5000 then "Medium Amount"
+		else "Low Amount"
+	end as Transaction_Category
+from Transactions;
+
+SELECT AccountID,
+       Balance,
+       RANK() OVER (ORDER BY Balance DESC) AS BalanceRank
+FROM Accounts;
+
+SELECT TransactionID,
+       Amount,
+       SUM(Amount) OVER (ORDER BY TransactionDate) AS RunningTotal
+FROM Transactions;
+
+SELECT TransactionID,
+       Amount,
+       AVG(Amount) OVER () AS AverageTransaction
+FROM Transactions;
+
+select
+    CustomerID,
+    AccountID,
+    Balance,
+    rank() over (order by balance desc) as balancerank
+from Accounts;
+
+select
+    AccountID,
+    CustomerID,
+    Balance,
+    sum(Balance) over (
+        order by AccountID
+        rows between unbounded preceding and current row
+    ) as runningtotal
+from Accounts;
+
+select
+    TransactionID,
+    AccountID,
+    Amount,
+    max(Amount) over () as maxtransactionamount
+from Transactions;
+
+
+    
+
+
 
 
 
